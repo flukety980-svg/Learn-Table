@@ -22,9 +22,8 @@ npm run build                # สร้าง production build
 
 > **หมายเหตุความปลอดภัย:** ห้าม commit ไฟล์ `.env`, `.env.local`, `GitHub.md` หรือไฟล์ที่มี Key/Token ขึ้น repository เด็ดขาด
 
-## GitHub Actions & Firebase Hosting
-- Workflow อยู่ที่ `.github/workflows/ci-deploy-firebase.yml` โดยจะรัน `npm run lint`, `npm test`, `npm run build`, อัปโหลด artifact `dist` และ deploy ไปยัง **Firebase Hosting** (`learn-table-eb0dc`) เมื่อ push ขึ้น branch `main` (ยังคง Repository เป็น Private ได้)
-- หากต้องการให้ GitHub Actions deploy ขึ้น Firebase Hosting และเชื่อมต่อ Cloud Firestore ให้เพิ่ม Repository Secrets ใน **Settings → Secrets and variables → Actions**:
-  - `FIREBASE_SERVICE_ACCOUNT` (Service Account JSON สำหรับ Firebase Hosting Deploy)
+## GitHub Actions & GitHub Pages
+- Workflow อยู่ที่ `.github/workflows/deploy-pages.yml` โดยจะรัน `npm run lint`, `npm test`, `npm run build` และ deploy ไปยัง **GitHub Pages** อัตโนมัติเมื่อ push ขึ้น branch `main`
+- หากต้องการให้เว็บที่ deploy เชื่อมต่อ **Cloud Firestore** ให้เพิ่ม Repository Secrets ใน **Settings → Secrets and variables → Actions**:
   - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID`
 
