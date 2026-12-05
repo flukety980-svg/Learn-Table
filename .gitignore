@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit keys or tokens!)
+.env
+.env.*
+!.env.example
+GitHub.md
+Friebase.md
+Firebase.md
+*.key
+*.pem
+serviceAccount*.json
+
+# Firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
